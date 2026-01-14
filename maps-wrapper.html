@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Interaktif QGIS Kebonsari Sukun</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        /* Animated Gradient Background */
+        body.animated-bg {
+            background: linear-gradient(-45deg, #c3e0f7, #b2f7c3, #f7eec3, #f7c3c3);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease-in-out infinite;
+        }
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+        .navbar-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 50;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        /* Loading overlay */
+        #loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(255,255,255,0.95);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.4s;
+        }
+        .loader {
+            border: 6px solid #e0e0e0;
+            border-top: 6px solid #38a169;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="animated-bg min-h-screen flex flex-col items-center">
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="loader"></div>
+        <div class="mt-4 text-green-700 font-bold text-lg animate-pulse">Memuat Halaman...</div>
+    </div>
+    <!-- Navbar -->
+    <nav class="navbar-fixed w-full flex flex-col md:flex-row items-center justify-center md:justify-between px-8 py-4 shadow-sm">
+        <div class="flex items-center space-x-3 mb-2 md:mb-0">
+            <img src="images/logo.png" alt="Logo" class="w-10 h-10" onerror="this.style.display='none'">
+            <span class="text-xl font-bold text-green-700">SIG QGIS</span>
+        </div>
+        <div class="flex space-x-6 justify-center w-full md:w-auto">
+            <a href="index.html" class="text-gray-700 hover:text-green-700 font-semibold transition">Beranda</a>
+        </div>
+    </nav>
+    <div class="w-full max-w-6xl mx-auto mt-32 mb-12 p-2 fade-in">
+        <div class="rounded-xl shadow-2xl bg-white bg-opacity-90 overflow-hidden" style="height:80vh;">
+            <iframe src="maps.html#15/-8.0192/112.6295" title="Peta QGIS" width="100%" height="100%" style="border:0; min-height:600px;"></iframe>
+        </div>
+    </div>
+    <script>
+        // Loading overlay hide on load
+        window.addEventListener('load', function() {
+            var overlay = document.getElementById('loading-overlay');
+            if (overlay) {
+                overlay.style.opacity = 0;
+                setTimeout(function() { overlay.style.display = 'none'; }, 400);
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.fade-in').forEach(function(el, i) {
+                el.style.animationDelay = (0.2 + i * 0.1) + 's';
+            });
+        });
+    </script>
+</body>
+
+    <!-- Footer Copyright -->
+    <footer class="w-full bg-white bg-opacity-90 py-6 border-t border-gray-200 mt-auto flex flex-col items-center">
+        <div class="flex items-center space-x-3 mb-2">
+            <img src="images/logo.png" alt="Logo" class="w-8 h-8" onerror="this.style.display='none'">
+            <span class="text-green-700 font-bold text-lg">SIG QGIS Kebonsari Sukun</span>
+        </div>
+        <div class="text-sm text-gray-500 text-center">&copy; 2026 Sistem Informasi Geografis QGIS Eka Saputra</div>
+    </footer>
+</html>
